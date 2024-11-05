@@ -15,7 +15,20 @@ class NtfUserPageState extends State<NtfUserPage> {
     final notificationsSnapshot =
         await FirebaseFirestore.instance.collection('notifications').get();
 
-    return notificationsSnapshot.docs.map((doc) => doc.data()).toList();
+    // Chuyển đổi danh sách tài liệu thành danh sách bản đồ
+    List<Map<String, dynamic>> notifications = notificationsSnapshot.docs
+        .map((doc) => doc.data() as Map<String, dynamic>)
+        .toList();
+
+    // Sắp xếp theo trường 'date' dưới dạng chuỗi
+    notifications.sort((a, b) {
+      // Giả sử 'date' là chuỗi với định dạng 'HH:mm dd/MM/yyyy'
+      DateTime dateA = DateFormat('HH:mm dd/MM/yyyy').parse(a['date']);
+      DateTime dateB = DateFormat('HH:mm dd/MM/yyyy').parse(b['date']);
+      return dateB.compareTo(dateA); // Sắp xếp theo thứ tự giảm dần
+    });
+
+    return notifications;
   }
 
   @override
@@ -28,6 +41,7 @@ class NtfUserPageState extends State<NtfUserPage> {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(child: CircularProgressIndicator());
           } else if (snapshot.hasError) {
+            print(snapshot.error);
             return Center(child: Text('Error: ${snapshot.error}'));
           } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
             return Center(child: Text('No notifications available'));
@@ -44,9 +58,19 @@ class NtfUserPageState extends State<NtfUserPage> {
               DateTime notificationDate;
 
               try {
+                // notificationDate =
+                //     DateFormat('dd/MM/yyyy').parse(notification["date"]);
+                // // isNew = DateTime.now().difference(notificationDate).inDays < 3;
                 notificationDate =
-                    DateFormat('dd/MM/yyyy').parse(notification["date"]);
-                isNew = DateTime.now().difference(notificationDate).inDays < 3;
+                    DateFormat('HH:mm dd/MM/yyyy').parse(notification["date"]);
+
+                // So sánh xem thông báo có mới hay không trong vòng 5 phút
+                isNew =
+                    DateTime.now().difference(notificationDate).inMinutes < 5;
+
+                Duration difference =
+                    DateTime.now().difference(notificationDate);
+                print("Difference in minutes: ${difference.inMinutes}");
               } catch (e) {
                 print('Error parsing date: ${notification["date"]}, error: $e');
                 notificationDate = DateTime.now();
