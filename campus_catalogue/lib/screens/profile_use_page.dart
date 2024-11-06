@@ -150,7 +150,7 @@ class ProfileUsePageState extends State<ProfileUsePage> {
             ),
             Positioned(
               top: 60,
-              left: 120,
+              left: 140,
               child: Container(
                 height: 120,
                 width: 120,
@@ -170,7 +170,7 @@ class ProfileUsePageState extends State<ProfileUsePage> {
             ),
             Positioned(
               bottom: 170,
-              left: 55,
+              left: 60,
               child: Column(
                 children: [
                   inputText(userNameController, "User Name"),
@@ -182,7 +182,7 @@ class ProfileUsePageState extends State<ProfileUsePage> {
             ),
             Positioned(
               bottom: 115,
-              left: 80,
+              left: 100,
               child: GestureDetector(
                 onTap: () {
                   updateBuyer();
@@ -205,7 +205,7 @@ class ProfileUsePageState extends State<ProfileUsePage> {
             ),
             Positioned(
               bottom: 65,
-              left: 80,
+              left: 100,
               child: GestureDetector(
                 onTap: () {
                   logOut();
@@ -228,7 +228,7 @@ class ProfileUsePageState extends State<ProfileUsePage> {
             ),
             Positioned(
               bottom: 15,
-              left: 80,
+              left: 100,
               child: GestureDetector(
                 onTap: () {
                   // Pass the buyer object when navigating to ShopSelectionScreen

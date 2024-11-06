@@ -1,9 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:uuid/uuid.dart';
+
 import 'package:campus_catalogue/models/buyer_model.dart';
 import 'package:campus_catalogue/screens/cart.dart';
 import 'package:campus_catalogue/screens/home_screen.dart';
 import 'package:campus_catalogue/services/database_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,6 +19,8 @@ import 'package:campus_catalogue/services/database_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 class PaymentInfo extends StatefulWidget {
   Buyer buyer;
@@ -159,6 +167,7 @@ class _PaymentInfoState extends State<PaymentInfo> {
         List<dynamic> ordersList = buyDoc['orders'];
 
         for (var order in ordersList) {
+          // Lưu thông tin vào collection 'orders'
           await FirebaseFirestore.instance.collection('orders').add({
             'buyer_name': order['buyer_name'],
             'buyer_phone': order['buyer_phone'],
@@ -170,6 +179,10 @@ class _PaymentInfoState extends State<PaymentInfo> {
             'count': order['count'],
             'rating': 0.0,
           });
+
+          // // Sau khi lưu đơn hàng, tạo mã QR cho từng đơn hàng
+          // await generateAndUploadQRCode(
+          //     [order]); // Gọi hàm tạo mã QR và upload lên Firebase
         }
       }
 
@@ -181,6 +194,7 @@ class _PaymentInfoState extends State<PaymentInfo> {
       }
     } catch (e) {
       // Xử lý lỗi và hiển thị thông báo lỗi
+      print(e);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Lỗi khi lưu hóa đơn: $e')),
@@ -226,6 +240,90 @@ class _PaymentInfoState extends State<PaymentInfo> {
       }
 
       total += discountedPrice; // Cộng giá trị đã tính vào total
+    }
+  }
+
+// Hàm tạo mã QR và tải lên Firebase Storage
+  Future<void> generateAndUploadQRCode() async {
+    try {
+      List<Map<String, dynamic>> orderList =
+          []; // Khởi tạo orderList ngoài vòng lặp
+
+      // Lấy dữ liệu từ Firestore theo điều kiện
+      QuerySnapshot snapshot = await FirebaseFirestore.instance
+          .collection('buy')
+          .where('buyer_name', isEqualTo: widget.buyer.userName)
+          .get();
+
+      if (snapshot.docs.isNotEmpty) {
+        // Duyệt qua tất cả các tài liệu trong collection 'buy'
+        for (var buyDoc in snapshot.docs) {
+          List<dynamic> ordersList =
+              buyDoc['orders']; // Lấy danh sách các đơn hàng
+
+          // Tạo danh sách đơn hàng với các trường cần thiết
+          for (var order in ordersList) {
+            orderList.add({
+              'order_name': order['order_name'], // Tên đơn hàng
+              'count': order['count'], // Số lượng mặt hàng
+              'img': order['img'], // Đường dẫn hình ảnh (nếu có)
+            });
+          }
+        }
+
+        // Dữ liệu JSON chứa danh sách các đơn hàng
+        String qrData = jsonEncode({
+          'orders': orderList, // Danh sách đơn hàng đầy đủ
+          'buyer_id': widget.buyer.user_id, // ID của người mua
+        });
+
+        // Tạo mã QR từ chuỗi JSON
+        final qrPainter = QrPainter(
+          data: qrData,
+          version: QrVersions
+              .auto, // Tự động điều chỉnh phiên bản để có kích thước QR tối ưu
+          gapless: true,
+        );
+
+        // Kích thước mã QR (đảm bảo mã QR đủ lớn để chứa tất cả dữ liệu)
+        final qrSize = 400.0; // Tăng kích thước mã QR để dễ dàng quét
+
+        // Vẽ mã QR dưới dạng hình ảnh PNG
+        final pictureRecorder = ui.PictureRecorder();
+        final canvas = Canvas(pictureRecorder);
+        final paint = Paint()..color = Colors.white;
+        canvas.drawRect(Rect.fromLTWH(0, 0, qrSize, qrSize), paint);
+        qrPainter.paint(canvas, Size(qrSize, qrSize));
+        final img = await pictureRecorder
+            .endRecording()
+            .toImage(qrSize.toInt(), qrSize.toInt());
+        final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+        final pngBytes = byteData!.buffer.asUint8List();
+
+        // Lưu mã QR vào tệp tạm thời
+        final tempDir = await getTemporaryDirectory();
+        final file = File('${tempDir.path}/orders.png');
+        await file.writeAsBytes(pngBytes);
+
+        // Tải lên mã QR lên Firebase Storage
+        final storageRef = FirebaseStorage.instance
+            .ref()
+            .child('qr_code/${widget.buyer.user_id}/orders.png');
+
+        final uploadTask = storageRef.putFile(
+          file,
+          SettableMetadata(contentType: 'image/png'),
+        );
+
+        await uploadTask.whenComplete(() {
+          print(
+              "QR code uploaded successfully to qr_code/${widget.buyer.user_id}");
+        });
+      } else {
+        print("No orders found for this buyer.");
+      }
+    } catch (e) {
+      print("Error generating or uploading QR code: $e");
     }
   }
 
@@ -382,6 +480,7 @@ class _PaymentInfoState extends State<PaymentInfo> {
           GestureDetector(
             onTap: () {
               saveInvoice();
+              generateAndUploadQRCode();
               setState(() {
                 deleteBuy();
               });
