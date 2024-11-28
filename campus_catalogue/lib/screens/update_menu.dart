@@ -1,7 +1,5 @@
 import 'package:campus_catalogue/constants/colors.dart';
 import 'package:campus_catalogue/models/shopModel.dart';
-import 'package:campus_catalogue/screens/seller_home_screen.dart';
-
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -10,10 +8,10 @@ class UpdateMenuItemPage extends StatefulWidget {
   final List<dynamic> menu;
 
   const UpdateMenuItemPage({
-    super.key,
+    Key? key,
     required this.shop,
     required this.menu,
-  });
+  }) : super(key: key);
 
   @override
   State<UpdateMenuItemPage> createState() => _UpdateMenuItemPageState();
@@ -211,52 +209,15 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundYellow,
       appBar: AppBar(
-        leading: Builder(builder: (BuildContext context) {
-          return IconButton(
-            onPressed: () async {
-              try {
-                // Truy vấn Firestore dựa trên shop_id
-                QuerySnapshot shopSnapshot = await FirebaseFirestore.instance
-                    .collection('shop')
-                    .where('shop_id', isEqualTo: widget.shop.shopID)
-                    .get();
-
-                if (shopSnapshot.docs.isNotEmpty) {
-                  // Lấy document đầu tiên (giả sử mỗi shop_id là duy nhất)
-                  DocumentSnapshot shopDoc = shopSnapshot.docs.first;
-                  Map<String, dynamic> shopData =
-                      shopDoc.data() as Map<String, dynamic>;
-
-                  // Điều hướng đến màn hình SellerHomeScreen
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => SellerHomeScreen(shop: widget.shop),
-                    ),
-                  );
-                } else {
-                  // Nếu không tìm thấy shop
-                  print("Shop không tồn tại");
-                }
-              } catch (e) {
-                // Xử lý lỗi khi truy vấn Firestore
-                print("Lỗi khi truy vấn Firestore: $e");
-              }
-            },
-            icon: const Icon(
-              Icons.arrow_back_ios_new,
-              color: Color(0xffF57C51),
-            ),
-          );
-        }),
         title: const Text(
           "Update Item",
-          style: TextStyle(color: AppColors.backgroundOrange),
+          style: TextStyle(
+              color: AppColors.backgroundOrange, fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.amber[100],
+        backgroundColor: AppColors.backgroundYellow,
       ),
-
       body: ListView.builder(
         itemCount: _menu.length,
         itemBuilder: (context, index) {
@@ -277,16 +238,38 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
           //     ),
           //   );
           // }
-
           return Card(
-            margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+            margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            elevation: 5,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Colors.orangeAccent, width: 3),
+            ),
+            color: const Color.fromARGB(255, 251, 243, 190),
             child: ListTile(
-              title: Text(itemName),
-              subtitle: Text('Price: $itemPrice - $itemDescription'),
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              title: Text(
+                itemName,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 255, 157, 0),
+                ),
+              ),
+              subtitle: Text(
+                'Price: \$${itemPrice.toStringAsFixed(2)} - ${itemDescription}',
+                style: TextStyle(
+                    color: const Color.fromARGB(255, 0, 0, 0),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600),
+              ),
               trailing: IconButton(
-                icon: const Icon(Icons.edit),
+                icon: const Icon(
+                  Icons.edit,
+                  color: Colors.orangeAccent,
+                ),
                 onPressed: () {
-                  // Mở màn hình chỉnh sửa
                   showDialog(
                     context: context,
                     builder: (context) {
@@ -307,38 +290,64 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
                           return AlertDialog(
                             title: const Text(
                               "Update Item",
-                              style:
-                                  TextStyle(color: AppColors.backgroundOrange),
+                              style: TextStyle(
+                                color: Colors.orangeAccent,
+                                fontSize: 20,
+                              ),
                             ),
                             content: SingleChildScrollView(
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   TextField(
-                                    decoration: const InputDecoration(
-                                        labelText: 'Name'),
+                                    decoration: InputDecoration(
+                                      labelText: 'Name',
+                                      labelStyle:
+                                          TextStyle(color: Colors.orangeAccent),
+                                      focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: Colors.orangeAccent),
+                                      ),
+                                    ),
                                     onChanged: (value) {
                                       newName = value;
                                     },
                                     controller: nameController,
                                   ),
+                                  SizedBox(height: 12),
                                   TextField(
-                                    decoration: const InputDecoration(
-                                        labelText: 'Description'),
+                                    decoration: InputDecoration(
+                                      labelText: 'Description',
+                                      labelStyle:
+                                          TextStyle(color: Colors.orangeAccent),
+                                      focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: Colors.orangeAccent),
+                                      ),
+                                    ),
                                     onChanged: (value) {
                                       newDescription = value;
                                     },
                                     controller: descriptionController,
                                   ),
+                                  SizedBox(height: 12),
                                   TextField(
-                                    decoration: const InputDecoration(
-                                        labelText: 'Price'),
+                                    decoration: InputDecoration(
+                                      labelText: 'Price',
+                                      labelStyle:
+                                          TextStyle(color: Colors.orangeAccent),
+                                      focusedBorder: UnderlineInputBorder(
+                                        borderSide: BorderSide(
+                                            color: Colors.orangeAccent),
+                                      ),
+                                    ),
                                     onChanged: (value) {
                                       newPrice = double.tryParse(value) ?? 0.0;
                                     },
                                     controller: priceController,
                                     keyboardType: TextInputType.number,
                                   ),
+                                  SizedBox(height: 12),
                                   Row(
                                     children: [
                                       Checkbox(
@@ -349,7 +358,13 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
                                           });
                                         },
                                       ),
-                                      const Text("Vegetarian"),
+                                      const Text(
+                                        "Vegetarian",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.black,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -358,63 +373,87 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
                             actions: [
                               TextButton(
                                 onPressed: () {
-                                  // Kiểm tra dữ liệu hợp lệ trước khi cập nhật
                                   if (newName.trim().isEmpty ||
                                       newDescription.trim().isEmpty ||
                                       newPrice <= 0) {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
                                           content: Text(
-                                              "Vui lòng nhập đầy đủ thông tin")),
+                                              "Please provide all required data")),
                                     );
                                     return;
                                   }
 
-                                  updateMenuItem(itemId, newName,
-                                      newDescription, newPrice, newVegetarian);
+                                  if (itemId == null) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                          content: Text("Invalid item data")),
+                                    );
+                                    Navigator.of(context).pop();
+                                    return;
+                                  }
+
+                                  updateMenuItem(
+                                    itemId,
+                                    newName,
+                                    newDescription,
+                                    newPrice,
+                                    newVegetarian,
+                                  );
                                   Navigator.of(context).pop();
                                 },
                                 child: const Text(
                                   "Update",
                                   style: TextStyle(
-                                      color: AppColors.backgroundOrange),
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: TextButton.styleFrom(
+                                  backgroundColor: Colors.orangeAccent,
                                 ),
                               ),
                               TextButton(
                                 onPressed: () {
-                                  // Hiển thị hộp thoại xác nhận trước khi xóa
                                   showDialog(
                                     context: context,
                                     builder: (BuildContext context) {
                                       return AlertDialog(
-                                        title: const Text("Confirmed deletion"),
+                                        title: const Text("Confirm Deletion"),
                                         content: const Text(
                                             "Are you sure you want to delete this item?"),
                                         actions: [
                                           TextButton(
                                             onPressed: () {
-                                              // Kiểm tra itemId không null hoặc rỗng trước khi xóa
+                                              if (itemId == null) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  const SnackBar(
+                                                      content: Text(
+                                                          "Invalid item data")),
+                                                );
+                                                Navigator.of(context).pop();
+                                                return;
+                                              }
+
                                               deleteMenuItem(itemId);
-                                              Navigator.of(context)
-                                                  .pop(); // Đóng hộp thoại xác nhận
+                                              Navigator.of(context).pop();
                                             },
                                             child: const Text(
                                               "Delete",
-                                              style: TextStyle(
-                                                  color: AppColors
-                                                      .backgroundOrange),
+                                              style:
+                                                  TextStyle(color: Colors.red),
                                             ),
                                           ),
                                           TextButton(
                                             onPressed: () {
-                                              Navigator.of(context)
-                                                  .pop(); // Đóng hộp thoại xác nhận
+                                              Navigator.of(context).pop();
                                             },
                                             child: const Text(
                                               "Cancel",
                                               style: TextStyle(
-                                                  color: AppColors
-                                                      .backgroundOrange),
+                                                color: Colors.orangeAccent,
+                                              ),
                                             ),
                                           ),
                                         ],
@@ -424,8 +463,7 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
                                 },
                                 child: const Text(
                                   "Delete",
-                                  style: TextStyle(
-                                      color: AppColors.backgroundOrange),
+                                  style: TextStyle(color: Colors.red),
                                 ),
                               ),
                               TextButton(
@@ -434,8 +472,7 @@ class _UpdateMenuItemPageState extends State<UpdateMenuItemPage> {
                                 },
                                 child: const Text(
                                   "Cancel",
-                                  style: TextStyle(
-                                      color: AppColors.backgroundOrange),
+                                  style: TextStyle(color: Colors.orangeAccent),
                                 ),
                               ),
                             ],

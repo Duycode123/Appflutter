@@ -936,28 +936,28 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       bottomNavigationBar: CupertinoTabBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.backgroundYellow,
         activeColor: AppColors.backgroundOrange,
         inactiveColor: Colors.grey,
-        items: const <BottomNavigationBarItem>[
+        items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+            icon: _buildIcon(Icons.home, 0),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
+            icon: _buildIcon(Icons.shopping_cart, 1),
             label: 'Cart',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.history),
+            icon: _buildIcon(Icons.history, 2),
             label: 'History',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
+            icon: _buildIcon(Icons.notifications, 3),
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.account_circle_outlined),
+            icon: _buildIcon(Icons.account_circle_outlined, 4),
             label: 'Profile',
           ),
         ],
@@ -973,6 +973,14 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         },
       ),
+    );
+  }
+
+  Widget _buildIcon(IconData icon, int index) {
+    double iconSize = _selectedIndex == index ? 33.0 : 25.0;
+    return Icon(
+      icon,
+      size: iconSize,
     );
   }
 }

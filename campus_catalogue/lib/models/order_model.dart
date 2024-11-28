@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class OrderModel {
@@ -11,6 +13,7 @@ class OrderModel {
   final String img;
   final double rating;
   final String review;
+  final bool pay;
 
   OrderModel({
     required this.buyerPhone,
@@ -23,6 +26,7 @@ class OrderModel {
     required this.img,
     this.rating = 0.0,
     this.review = '',
+    this.pay = false,
   });
 
   Map<String, dynamic> toMap() {
@@ -50,7 +54,8 @@ class OrderModel {
         orderName = map["order_name"] ?? '',
         img = map["img"] ?? '',
         rating = (map["rating"] ?? 0).toDouble(),
-        review = map["review"] ?? '';
+        review = map["review"] ?? '',
+        pay = map["pay"];
 
   OrderModel.fromDocumentSnapshot(DocumentSnapshot<Map<String, dynamic>> doc)
       : buyerPhone = doc.data()?["buyer_phone"] ?? '',
@@ -62,5 +67,6 @@ class OrderModel {
         orderName = doc.data()?["order_name"] ?? '',
         img = doc.data()?["img"] ?? '',
         rating = (doc.data()?["rating"] ?? 0).toDouble(),
-        review = doc.data()?["review"] ?? '';
+        review = doc.data()?["review"] ?? '',
+        pay = doc.data()?["pay"];
 }

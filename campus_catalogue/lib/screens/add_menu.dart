@@ -209,6 +209,7 @@ class _AddMenuItemPageState extends State<AddMenuItemPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backgroundYellow,
       appBar: AppBar(
         leading: Builder(builder: (BuildContext context) {
           return IconButton(
@@ -501,7 +502,9 @@ class _AddMenuItemPageState extends State<AddMenuItemPage> {
             //     );
             //   }).toList(),
             // ),
-            const SizedBox(height: 30),
+            // const SizedBox(height: 30),
+            // const SizedBox(height: 20),
+            const SizedBox(height: 10),
 
             // Nút Thêm Menu
             SizedBox(
@@ -509,7 +512,8 @@ class _AddMenuItemPageState extends State<AddMenuItemPage> {
               child: ElevatedButton(
                 onPressed: isLoading ? null : addMenu,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.backgroundOrange,
+                  // backgroundColor: AppColors.backgroundOrange,
+                  backgroundColor: const Color.fromARGB(255, 255, 155, 73),
                   padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),

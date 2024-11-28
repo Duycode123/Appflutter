@@ -166,17 +166,44 @@ class HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppColors.backgroundYellow,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.backgroundOrange,
-          ),
-          onPressed: () => Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const UserType())),
-        ),
         elevation: 0,
         centerTitle: true,
+        leading: Icon(
+          Icons.circle, // You can choose any icon, but this is just an example.
+          color: AppColors.backgroundYellow, // Same color as the background
+        ),
+        backgroundColor: AppColors.backgroundYellow,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Scanner(
+                            shop: widget.shop,
+                          )),
+                );
+              },
+              icon: const Icon(
+                Icons.qr_code,
+                color: AppColors.backgroundOrange,
+                size: 27.0,
+              ),
+            ),
+          ),
+        ],
+        // leading: IconButton(
+        //   icon: const Icon(
+        //     Icons.arrow_back_ios_new_rounded,
+        //     color: AppColors.backgroundOrange,
+        //   ),
+        //   onPressed: () => Navigator.push(context,
+        //       MaterialPageRoute(builder: (context) => const UserType())),
+        // ),
+        // elevation: 0,
+        // centerTitle: true,
         title: GestureDetector(
           onTap: () {
             setState(() {
@@ -185,7 +212,7 @@ class HomePageState extends State<HomePage> {
           },
           child: SingleChildScrollView(
             child: Text(
-              "Explore IITG",
+              "Explore Home",
               style: AppTypography.textMd.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -243,115 +270,117 @@ class HomePageState extends State<HomePage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: 7),
               for (var item in menu)
                 Container(
-                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 5),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF2E0),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(20)),
-                        border: Border.all(
-                          width: 2.3,
-                          color: const Color.fromARGB(255, 0, 0, 0),
+                  margin: EdgeInsets.symmetric(vertical: 4, horizontal: 3),
+                  padding: EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.yellow[50],
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.3),
+                        spreadRadius: 2,
+                        blurRadius: 5,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          color: AppColors.backgroundYellow,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Center(
+                          child: Icon(Icons.storefront,
+                              size: 48, color: Colors.orange),
                         ),
                       ),
-                      padding: const EdgeInsets.all(10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start, // Đưa lên trên
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.only(top: 10, bottom: 5),
-                                  child: Text(
-                                    "Name: ${item['name']}",
-                                    style: AppTypography.textMd.copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.backgroundOrange,
-                                    ),
-                                  ),
+                      SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6, bottom: 3),
+                              child: Text(
+                                "Name: ${item['name']}",
+                                style: AppTypography.textMd.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.backgroundOrange,
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 5),
-                                  child: Text(
-                                    "Price: Rs. ${item['price']}",
-                                    style: AppTypography.textMd.copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.green[800],
-                                    ),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: Text(
-                                          "Description: ${item['description']}",
-                                          style: AppTypography.textSm.copyWith(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold,
-                                            fontStyle: FontStyle.italic,
-                                            color: Colors.black87,
-                                          ),
-                                          overflow: TextOverflow.ellipsis,
-                                          maxLines: 1,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Divider(
-                                  color: AppColors.backgroundOrange
-                                      .withOpacity(0.5),
-                                  thickness: 1.5,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 15),
-                          Container(
-                            height: 110,
-                            width: 110,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: const Color.fromARGB(255, 0, 0, 0),
-                                width: 1.0,
-                              ),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: Image.network(
-                                item['img'],
-                                fit: BoxFit.fill,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Image.asset(
-                                    'assets/iconshop.jpg',
-                                    fit: BoxFit.fill,
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                  );
-                                },
                               ),
                             ),
-                          ),
-                        ],
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 3),
+                              child: Text(
+                                "Price: Rs. ${item['price']}",
+                                style: AppTypography.textMd.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.green[800],
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Text(
+                                "Description: ${item['description']}",
+                                style: AppTypography.textSm.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.normal,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.black87,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 2,
+                              ),
+                            ),
+                            Divider(
+                              color:
+                                  AppColors.backgroundOrange.withOpacity(0.5),
+                              thickness: 1.5,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 10),
+                      Center(
+                        child: Container(
+                          height: 100,
+                          width: 100,
+                          padding: EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: const Color.fromARGB(255, 0, 0, 0),
+                              width: 1.0,
+                            ),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(15),
+                            child: Image.network(
+                              item['img'],
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Image.asset(
+                                  'assets/iconshop.jpg',
+                                  fit: BoxFit.cover,
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -504,6 +533,8 @@ class _HistoryPageState extends State<HistoryPage> {
   List card = [];
   bool isLoading = true;
   String errorMessage = '';
+  String selectedButton = "All";
+  // bool isPay = false;
 
   @override
   void initState() {
@@ -513,13 +544,15 @@ class _HistoryPageState extends State<HistoryPage> {
 
   Future<void> fetchOrders() async {
     try {
+      // Lấy toàn bộ dữ liệu từ Firestore
       QuerySnapshot snapshot = await FirebaseFirestore.instance
           .collection('orders')
           .where('shop_name', isEqualTo: widget.shop.shopName)
           .get();
 
       setState(() {
-        card = snapshot.docs.map((doc) {
+        // Lấy danh sách tất cả các đơn hàng
+        List<List<dynamic>> allOrders = snapshot.docs.map((doc) {
           var data = doc.data() as Map<String, dynamic>;
           return [
             data['buyer_name'] ?? 'Unknown',
@@ -529,8 +562,24 @@ class _HistoryPageState extends State<HistoryPage> {
             data['img'] ?? 'Unknown',
             data['rating'] ?? 0.0,
             data['review'] ?? '',
+            data['pay'],
           ];
         }).toList();
+
+        // Lọc đơn hàng theo ngày hiện tại nếu chọn "Day"
+        if (selectedButton == "Day") {
+          DateTime now = DateTime.now();
+          String today = DateFormat('dd/MM/yyyy').format(now);
+
+          card = allOrders.where((order) {
+            String orderDate = order[3]; // Trường 'date'
+            return orderDate == today; // So sánh với ngày hiện tại
+          }).toList();
+        } else {
+          // Hiển thị toàn bộ nếu là "All"
+          card = allOrders;
+        }
+
         isLoading = false;
       });
     } catch (e) {
@@ -574,22 +623,47 @@ class _HistoryPageState extends State<HistoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        elevation: 0,
+        centerTitle: true,
+        leading: Icon(
+          Icons.circle, // You can choose any icon, but this is just an example.
+          color: AppColors.backgroundYellow, // Same color as the background
+        ),
         title: Text("Order History",
             style: AppTypography.textMd.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.backgroundOrange)),
         backgroundColor: AppColors.backgroundYellow,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.backgroundOrange,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Scanner(shop: widget.shop),
+                    ));
+              },
+              icon: const Icon(
+                Icons.qr_code,
+                color: AppColors.backgroundOrange,
+                size: 27.0,
+              ),
+            ),
           ),
-          onPressed: () => Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const UserType())),
-        ),
-        elevation: 0,
-        centerTitle: true,
+        ],
+        // leading: IconButton(
+        //   icon: const Icon(
+        //     Icons.arrow_back_ios_new_rounded,
+        //     color: AppColors.backgroundOrange,
+        //   ),
+        //   onPressed: () => Navigator.push(context,
+        //       MaterialPageRoute(builder: (context) => const UserType())),
+        // ),
+        // elevation: 0,
+        // centerTitle: true,
       ),
       backgroundColor: AppColors.backgroundYellow,
       body: isLoading
@@ -686,10 +760,22 @@ class _HistoryPageState extends State<HistoryPage> {
                       ),
                       Padding(
                         padding: const EdgeInsets.all(20),
-                        child: Text(
-                          "All Orders",
-                          style: AppTypography.textMd.copyWith(
-                              fontSize: 20, fontWeight: FontWeight.w700),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "All Orders",
+                              style: AppTypography.textMd.copyWith(
+                                  fontSize: 20, fontWeight: FontWeight.w700),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _buildButtonHst("All"),
+                                _buildButtonHst("Day"),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                       card.isEmpty
@@ -715,8 +801,13 @@ class _HistoryPageState extends State<HistoryPage> {
                                   child: Container(
                                     decoration: BoxDecoration(
                                         color: const Color(0xFFFFF2E0),
-                                        borderRadius:
-                                            BorderRadius.circular(10)),
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: order[7]
+                                              ? Colors.green
+                                              : Colors.red,
+                                          width: 5,
+                                        )),
                                     child: Padding(
                                       padding: const EdgeInsets.all(10),
                                       child: Row(
@@ -844,6 +935,35 @@ class _HistoryPageState extends State<HistoryPage> {
                   ),
                 ),
       // Nếu bạn muốn cuộn lên đầu khi có nhiều nội dung, hãy xem xét sử dụng ListView thay vì SingleChildScrollView với Column
+    );
+  }
+
+  Widget _buildButtonHst(String label) {
+    final isSelected = selectedButton == label;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedButton = label;
+          fetchOrders();
+        });
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: isSelected
+                ? BorderSide(color: AppColors.backgroundOrange, width: 2)
+                : BorderSide.none,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? AppColors.backgroundOrange : Colors.grey,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
     );
   }
 }
@@ -997,21 +1117,90 @@ class _InfoPageState extends State<InfoPage> {
   }
 
   void logOut() {
-    // Xử lý đăng xuất tại đây, ví dụ: xóa thông tin đăng nhập, xóa token, v.v.
-    // Sau đó chuyển đến màn hình đăng nhập
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-          builder: (context) =>
-              const LoginScreen()), // Đảm bảo LoginIn được import
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.0), // Bo góc cho hộp thoại
+          ),
+          backgroundColor: AppColors.backgroundYellow,
+          title: Row(
+            children: [
+              Icon(Icons.exit_to_app,
+                  color: Colors.orange, size: 30), // Biểu tượng
+              const SizedBox(width: 10),
+              const Text(
+                "LogOut | ChangeRole ",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "What do you want to do next ?",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, color: Colors.black87),
+              ),
+            ],
+          ),
+          actionsAlignment: MainAxisAlignment.spaceEvenly,
+          actions: [
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const UserType()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              icon: const Icon(Icons.swap_horiz),
+              label: const Text("ChangeRole"),
+            ),
+            OutlinedButton.icon(
+              onPressed: () {
+                Navigator.of(context).pop();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginScreen()),
+                );
+              },
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Colors.orange),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              icon: const Icon(Icons.logout, color: Colors.orange),
+              label: const Text(
+                "LogOut",
+                style: TextStyle(color: Colors.orange),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
-  Widget inputText(TextEditingController controller, String hintText) {
+  Widget inputText(TextEditingController controller, String hintText,
+      {double width = 250, double height = 50}) {
     return Padding(
       padding: const EdgeInsets.all(5),
       child: SizedBox(
-        width: 250,
+        width: width, // Chiều rộng của trường nhập liệu
         child: TextFormField(
           decoration: InputDecoration(
             enabledBorder: const OutlineInputBorder(
@@ -1020,7 +1209,6 @@ class _InfoPageState extends State<InfoPage> {
               borderRadius: BorderRadius.all(Radius.circular(10)),
             ),
             focusedBorder: const OutlineInputBorder(
-              // Đổi thành OutlineInputBorder để giữ viền khi có focus
               borderSide:
                   BorderSide(width: 2, color: Color.fromRGBO(238, 118, 0, 1)),
               borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -1040,8 +1228,10 @@ class _InfoPageState extends State<InfoPage> {
               },
             ),
           ),
-          readOnly: !_isEditable,
+          readOnly: !_isEditable, // Nếu không editable thì sẽ chỉ hiển thị
           controller: controller,
+          style: TextStyle(
+              height: height / 24), // Điều chỉnh chiều cao của TextFormField
         ),
       ),
     );
@@ -1051,22 +1241,49 @@ class _InfoPageState extends State<InfoPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        elevation: 0,
+        centerTitle: true,
+        leading: Icon(
+          Icons.circle, // You can choose any icon, but this is just an example.
+          color: AppColors.backgroundYellow, // Same color as the background
+        ),
         title: Text("Profile",
             style: AppTypography.textMd.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.backgroundOrange)),
         backgroundColor: AppColors.backgroundYellow,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.backgroundOrange,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Scanner(
+                            shop: widget.shop,
+                          )),
+                );
+              },
+              icon: const Icon(
+                Icons.qr_code,
+                color: AppColors.backgroundOrange,
+                size: 27.0,
+              ),
+            ),
           ),
-          onPressed: () => Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const UserType())),
-        ),
-        elevation: 0,
-        centerTitle: true,
+        ],
+        // leading: IconButton(
+        //   icon: const Icon(
+        //     Icons.arrow_back_ios_new_rounded,
+        //     color: AppColors.backgroundOrange,
+        //   ),
+        //   onPressed: () => Navigator.push(context,
+        //       MaterialPageRoute(builder: (context) => const UserType())),
+        // ),
+        // elevation: 0,
+        // centerTitle: true,
       ),
       backgroundColor: AppColors.backgroundYellow,
       body: SingleChildScrollView(
@@ -1094,47 +1311,51 @@ class _InfoPageState extends State<InfoPage> {
                 ),
               ],
             ),
-            //   Align(
-            //   alignment: Alignment.topCenter,
-            //   child: Container(
-            //     margin: const EdgeInsets.only(top: 5),
-            //     child: Column(
-            //       children: [
-            //         Text(
-            //           "CAMPUS MEAL",
-            //           style: TextStyle(
-            //             fontSize: 16.5,
-            //             fontWeight: FontWeight.bold,
-            //             color: Colors.white,
-            //           ),
-            //         ),
-            //         // if (weatherData != null)
-            //         //   Row(
-            //         //     mainAxisAlignment: MainAxisAlignment.center,
-            //         //     children: [
-            //         //       Icon(
-            //         //         _getWeatherIcon(weatherData!['weather'][0]['main']),
-            //         //         color: const Color.fromARGB(255, 58, 179, 234),
-            //         //         size: 20,
-            //         //       ),
-            //         //       const SizedBox(width: 5),
-            //         //       // Text(
-            //         //       //   'Hà Nội: ${weatherData!['main']['temp']}°C, ',
-            //         //       //   style: const TextStyle(
-            //         //       //       fontSize: 16.5, fontWeight: FontWeight.bold, color: Color.fromARGB(255, 0, 0, 0)),
-            //         //       // ),
-            //         //       // Text(
-            //         //       //   weatherData!['weather'][0]['description'],
-            //         //       //   style: const TextStyle(fontSize: 16.5, color: Color.fromARGB(255, 0, 0, 0)),
-            //         //       // ),
-            //         //     ],
-            //         //   )
-            //         // else
-            //         //   const CircularProgressIndicator(),
-            //       ],
-            //     ),
-            //   ),
-            // ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                margin: const EdgeInsets.only(top: 5),
+                child: Column(
+                  children: [
+                    Text(
+                      "CAMPUS MEAL",
+                      style: TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    if (weatherData != null)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            _getWeatherIcon(weatherData!['weather'][0]['main']),
+                            color: const Color.fromARGB(255, 58, 179, 234),
+                            size: 20,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            'Hà Nội: ${weatherData!['main']['temp']}°C, ',
+                            style: const TextStyle(
+                                fontSize: 16.5,
+                                fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(255, 0, 0, 0)),
+                          ),
+                          Text(
+                            weatherData!['weather'][0]['description'],
+                            style: const TextStyle(
+                                fontSize: 16.5,
+                                color: Color.fromARGB(255, 0, 0, 0)),
+                          ),
+                        ],
+                      )
+                    else
+                      const CircularProgressIndicator(),
+                  ],
+                ),
+              ),
+            ),
             Align(
               alignment: Alignment.topCenter,
               child: Container(
@@ -1156,102 +1377,150 @@ class _InfoPageState extends State<InfoPage> {
               ),
             ),
             Positioned(
-              bottom: 45,
+              bottom: 95,
               left: (MediaQuery.of(context).size.width - 250) /
                   2, // Căn giữa form
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  inputText(ownerNameController, "Owner Name"),
-                  inputText(phoneNumberController, "Phone Number"),
-                  inputText(shopNameController, "Shop Name"),
-                  inputText(openingTimeController, "Opening Time"),
-                  inputText(closingTimeController, "Closing Time"),
-                  inputText(upiIdController, "UPI ID"),
+                  // Điều chỉnh chiều rộng và khoảng cách giữa các trường
+                  inputText(ownerNameController, "Owner Name",
+                      width: 250, height: 20),
+                  inputText(phoneNumberController, "Phone Number",
+                      width: 250, height: 20),
+                  inputText(shopNameController, "Shop Name",
+                      width: 250, height: 20),
+                  inputText(openingTimeController, "Opening Time",
+                      width: 250, height: 20),
+                  inputText(closingTimeController, "Closing Time",
+                      width: 250, height: 20),
+                  inputText(upiIdController, "UPI ID", width: 250, height: 20),
                 ],
               ),
             ),
             Positioned(
-              bottom: 0,
-              left:
-                  (MediaQuery.of(context).size.width - 300) / 2, // Căn giữa nút
-              child: Row(
+              bottom: 12,
+              left: (MediaQuery.of(context).size.width - 300) / 2 + 25,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  GestureDetector(
-                    onTap: _isUpdating
-                        ? null
-                        : () {
-                            if (_isEditable) {
-                              updateShop();
-                            }
-                          },
-                    child: Container(
-                      width: 100,
-                      height: 45,
-                      decoration: const BoxDecoration(
-                          color: Color.fromRGBO(238, 118, 0, 1),
-                          borderRadius: BorderRadius.all(Radius.circular(10))),
-                      child: Center(
-                        child: _isUpdating
-                            ? const CircularProgressIndicator(
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.white),
-                              )
-                            : const Text(
-                                "UPDATE",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      logOut();
-                    },
-                    child: Container(
-                      width: 100,
-                      height: 45,
-                      decoration: const BoxDecoration(
-                          color: Colors.red,
-                          borderRadius: BorderRadius.all(Radius.circular(10))),
-                      child: const Center(
-                        child: Text(
-                          "LOG OUT",
-                          style: TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.bold),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: _isUpdating
+                            ? null
+                            : () {
+                                if (_isEditable) {
+                                  updateShop();
+                                }
+                              },
+                        child: Container(
+                          width: 100,
+                          height: 35,
+                          decoration: const BoxDecoration(
+                            color: Color.fromRGBO(238, 118, 0, 1),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          child: Center(
+                            child: _isUpdating
+                                ? const CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        Colors.white),
+                                  )
+                                : Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: const [
+                                      Icon(
+                                        Icons.update,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        "UPDATE",
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
                         ),
                       ),
-                    ),
+                      const SizedBox(width: 10),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  BuyerSelectionScreen(shop: widget.shop),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          width: 100,
+                          height: 35,
+                          decoration: const BoxDecoration(
+                            color: Colors.blue,
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                          ),
+                          child: const Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.chat,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  "Chat",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  // Nút CHAT
+                  const SizedBox(height: 10),
+                  // Hàng 2: Nút Log Out | Change Role
                   GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => BuyerSelectionScreen(
-                                shop: widget
-                                    .shop)), // Điều hướng tới màn hình chat
-                      );
-                    },
+                    onTap: logOut,
                     child: Container(
-                      width: 100,
-                      height: 45,
-                      decoration: const BoxDecoration(
-                          color: Colors.blue,
-                          borderRadius: BorderRadius.all(Radius.circular(10))),
+                      width: MediaQuery.of(context).size.width * 2 / 3,
+                      height: 35,
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                       child: const Center(
-                        child: Text(
-                          "CHAT",
-                          style: TextStyle(
-                              color: Colors.white, fontWeight: FontWeight.bold),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.exit_to_app,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                            SizedBox(width: 8),
+                            Text(
+                              "Log Out | Change Role",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -1261,7 +1530,7 @@ class _InfoPageState extends State<InfoPage> {
             ),
             if (_showMessage && _updateMessage.isNotEmpty)
               Positioned(
-                bottom: 570, // Điều chỉnh lên một chút để không đè lên chữ
+                bottom: 570,
                 left: 20,
                 right: 20,
                 child: Container(
@@ -1317,7 +1586,10 @@ class _SellerHomeScreenState extends State<SellerHomeScreen> {
       // Khi nhấn nút QR, mở màn hình QRScanner
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => Scanner()),
+        MaterialPageRoute(
+            builder: (context) => Scanner(
+                  shop: widget.shop,
+                )),
       );
     } else {
       // Cập nhật trang hiện tại cho các mục khác
@@ -1328,79 +1600,12 @@ class _SellerHomeScreenState extends State<SellerHomeScreen> {
     }
   }
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     body: PageView(
-  //       controller: _pageController,
-  //       onPageChanged: (index) {
-  //         setState(() {
-  //           _selectedIndex = index;
-  //         });
-  //       },
-  //       children: _widgetOptions,
-  //     ),
-  //     bottomNavigationBar: Theme(
-  //       data: Theme.of(context).copyWith(
-  //         canvasColor: AppColors.backgroundYellow,
-  //       ),
-  //       child: BottomNavigationBar(
-  //         items: List.generate(4, (index) {
-  //           return BottomNavigationBarItem(
-  //             icon: Column(
-  //               mainAxisSize: MainAxisSize.min,
-  //               children: [
-  //                 Icon(
-  //                   index == 0
-  //                       ? Icons.home_outlined
-  //                       : index == 1
-  //                           ? Icons.history
-  //                           : index == 2
-  //                               ? Icons.notifications
-  //                               : Icons.account_circle_outlined,
-  //                   color: _selectedIndex == index ? AppColors.backgroundOrange : Colors.grey,
-  //                 ),
-  //                 Text(
-  //                   index == 0
-  //                       ? 'Home'
-  //                       : index == 1
-  //                           ? 'History'
-  //                           : index == 2
-  //                               ? 'Notifications'
-  //                               : 'Profile',
-  //                   style: TextStyle(
-  //                     color: _selectedIndex == index ? AppColors.backgroundOrange : Colors.grey,
-  //                     fontWeight: _selectedIndex == index ? FontWeight.bold : FontWeight.normal,
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //             label: '',
-  //           );
-  //         }),
-  //         currentIndex: _selectedIndex,
-  //         selectedItemColor: AppColors.backgroundOrange,
-  //         unselectedItemColor: Colors.grey,
-  //         type: BottomNavigationBarType.fixed,
-  //         onTap: (index) {
-  //           _onItemTapped(index);
-  //           setState(() {});
-  //         },
-  //         elevation: 0,
-  //         selectedFontSize: 0.5,
-  //         unselectedFontSize: 0.5,
-  //       ),
-  //     ),
-  //   );
-  // }
-
   void showEditDialog(BuildContext context, String notificationId,
       String initialTitle, String initialDescription) {
     final TextEditingController _titleController = TextEditingController();
     final TextEditingController _descriptionController =
         TextEditingController();
 
-    // Thiết lập giá trị ban đầu
     _titleController.text = initialTitle;
     _descriptionController.text = initialDescription;
 
@@ -1576,149 +1781,101 @@ class _SellerHomeScreenState extends State<SellerHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: PageView(
-        controller: _pageController,
-        onPageChanged: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
-        children: _widgetOptions,
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(
-            icon: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.home_outlined,
-                  color: _selectedIndex == 0
-                      ? AppColors.backgroundOrange
-                      : Colors.grey,
-                ),
-                Text(
-                  'Home',
-                  style: TextStyle(
-                    color: _selectedIndex == 0
-                        ? AppColors.backgroundOrange
-                        : Colors.grey,
-                    fontWeight: _selectedIndex == 0
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                  ),
-                ),
-              ],
+      backgroundColor: AppColors.backgroundYellow,
+      body: Column(
+        children: [
+          Expanded(
+            child: PageView(
+              controller: _pageController,
+              onPageChanged: (index) {
+                setState(() {
+                  _selectedIndex = index < 2 ? index : index + 1;
+                });
+              },
+              children: _widgetOptions,
             ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.history,
-                  color: _selectedIndex == 1
-                      ? AppColors.backgroundOrange
-                      : Colors.grey,
-                ),
-                Text(
-                  'History',
-                  style: TextStyle(
-                    color: _selectedIndex == 1
-                        ? AppColors.backgroundOrange
-                        : Colors.grey,
-                    fontWeight: _selectedIndex == 1
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                  ),
-                ),
-              ],
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Container(
-              decoration: BoxDecoration(
-                color: AppColors.backgroundOrange,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.5),
-                    spreadRadius: 5,
-                    blurRadius: 7,
-                    offset: Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Icon(
-                  Icons.qr_code_scanner,
-                  color: Colors.white,
-                  size: 28,
-                ),
-              ),
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.notifications,
-                  color: _selectedIndex == 2
-                      ? AppColors.backgroundOrange
-                      : Colors.grey,
-                ),
-                Text(
-                  'Notices',
-                  style: TextStyle(
-                    color: _selectedIndex == 2
-                        ? AppColors.backgroundOrange
-                        : Colors.grey,
-                    fontWeight: _selectedIndex == 2
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                  ),
-                ),
-              ],
-            ),
-            label: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.account_circle_outlined,
-                  color: _selectedIndex == 3
-                      ? AppColors.backgroundOrange
-                      : Colors.grey,
-                ),
-                Text(
-                  'Profile',
-                  style: TextStyle(
-                    color: _selectedIndex == 3
-                        ? AppColors.backgroundOrange
-                        : Colors.grey,
-                    fontWeight: _selectedIndex == 3
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                  ),
-                ),
-              ],
-            ),
-            label: '',
           ),
         ],
-        currentIndex: _selectedIndex,
-        selectedItemColor: AppColors.backgroundOrange,
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        onTap: _onItemTapped,
-        elevation: 0,
+      ),
+      bottomNavigationBar: BottomAppBar(
+        color: AppColors.backgroundYellow,
+        child: Container(
+          height: 100,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildBottomNavigationItem(Icons.home_outlined, 'Home', 0),
+              SizedBox(width: 10),
+              _buildBottomNavigationItem(Icons.history, 'History', 1),
+              SizedBox(width: 10),
+              _buildCenteredIcon(Icons.qr_code_scanner, 2),
+              SizedBox(width: 10),
+              _buildBottomNavigationItem(Icons.notifications, 'Notices', 3),
+              SizedBox(width: 10),
+              _buildBottomNavigationItem(
+                  Icons.account_circle_outlined, 'Profile', 4),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottomNavigationItem(IconData icon, String label, int index) {
+    return GestureDetector(
+      onTap: () {
+        _onItemTapped(index);
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            color: _selectedIndex == index
+                ? AppColors.backgroundOrange
+                : Colors.grey,
+          ),
+          Text(
+            label,
+            style: TextStyle(
+              color: _selectedIndex == index
+                  ? AppColors.backgroundOrange
+                  : Colors.grey,
+              fontWeight:
+                  _selectedIndex == index ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCenteredIcon(IconData icon, int index) {
+    return GestureDetector(
+      onTap: () {
+        _onItemTapped(index);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.backgroundOrange,
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5),
+              spreadRadius: 5,
+              blurRadius: 7,
+              offset: Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Icon(
+            icon,
+            color: Colors.white,
+            size: 28,
+          ),
+        ),
       ),
     );
   }
@@ -1727,22 +1884,28 @@ class _SellerHomeScreenState extends State<SellerHomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.backgroundYellow,
       appBar: AppBar(
+        elevation: 0,
+        centerTitle: true,
+        leading: Icon(
+          Icons.circle, // You can choose any icon, but this is just an example.
+          color: AppColors.backgroundYellow, // Same color as the background
+        ),
         title: Text("Notifications",
             style: AppTypography.textMd.copyWith(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.backgroundOrange)),
         backgroundColor: AppColors.backgroundYellow,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.backgroundOrange,
-          ),
-          onPressed: () => Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const UserType())),
-        ),
-        elevation: 0,
-        centerTitle: true,
+        // leading: IconButton(
+        //   icon: const Icon(
+        //     Icons.arrow_back_ios_new_rounded,
+        //     color: AppColors.backgroundOrange,
+        //   ),
+        //   onPressed: () => Navigator.push(context,
+        //       MaterialPageRoute(builder: (context) => const UserType())),
+        // ),
+        // elevation: 0,
+        // centerTitle: true,
         actions: [
           IconButton(
             icon: Icon(
@@ -1757,8 +1920,27 @@ class _SellerHomeScreenState extends State<SellerHomeScreen> {
             //   );
             // },
             onPressed: () {
-              showCreateNotificationDialog(context); // Gọi hàm mở hộp thoại
+              showCreateNotificationDialog(context);
             },
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 12.0),
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Scanner(
+                            shop: widget.shop,
+                          )),
+                );
+              },
+              icon: const Icon(
+                Icons.qr_code,
+                color: AppColors.backgroundOrange,
+                size: 27.0,
+              ),
+            ),
           ),
         ],
       ),
@@ -2267,6 +2449,21 @@ class EditNotificationForm extends StatefulWidget {
 
   @override
   _EditNotificationFormState createState() => _EditNotificationFormState();
+
+  // Hàm tĩnh để gọi EditNotificationForm từ bất kỳ đâu
+  static void open(BuildContext context, String notificationId,
+      String initialTitle, String initialDescription) {
+    Navigator.push(
+      context,
+      CupertinoPageRoute(
+        builder: (context) => EditNotificationForm(
+          notificationId: notificationId,
+          initialTitle: initialTitle,
+          initialDescription: initialDescription,
+        ),
+      ),
+    );
+  }
 }
 
 class _EditNotificationFormState extends State<EditNotificationForm> {
@@ -2282,79 +2479,196 @@ class _EditNotificationFormState extends State<EditNotificationForm> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Edit Notification"),
-        backgroundColor: const Color.fromARGB(255, 254, 181, 122),
+    return CupertinoPageScaffold(
+      navigationBar: CupertinoNavigationBar(
+        middle: Text("Edit Notification"),
+        trailing: CupertinoButton(
+          padding: EdgeInsets.zero,
+          onPressed: () {
+            // showEditDialog(context);
+          },
+          child: Icon(CupertinoIcons.pen),
+        ),
       ),
-      body: Container(
-        color: Colors.white, // Màu nền chính
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Center(
-            child: SingleChildScrollView(
-              // Cho phép cuộn nếu cần thiết
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextField(
-                    controller: _titleController,
-                    decoration: InputDecoration(
-                      labelText: "Title",
-                      labelStyle:
-                          TextStyle(color: Colors.black54), // Màu chữ label
-                      border: OutlineInputBorder(), // Viền ô nhập
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                            color: Colors.amber,
-                            width: 2.0), // Màu viền khi có tiêu điểm
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  TextField(
-                    controller: _descriptionController,
-                    decoration: InputDecoration(
-                      labelText: "Description",
-                      labelStyle:
-                          TextStyle(color: Colors.black54), // Màu chữ label
-                      border: OutlineInputBorder(), // Viền ô nhập
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
-                            color: Colors.amber,
-                            width: 2.0), // Màu viền khi có tiêu điểm
-                      ),
-                    ),
-                    maxLines: 4, // Cho phép nhiều dòng
-                  ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      updateNotification(widget.notificationId,
-                          _titleController.text, _descriptionController.text);
-                      Navigator.pop(context); // Quay lại trang trước
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(
-                          255, 207, 236, 125), // Màu nền của nút
-                      padding:
-                          EdgeInsets.symmetric(vertical: 15), // Padding cho nút
-                    ),
-                    child: Text("Update",
-                        style:
-                            TextStyle(fontSize: 16)), // Kích thước chữ lớn hơn
-                  ),
-                ],
-              ),
-            ),
+      child: SafeArea(
+        child: Center(
+          child: CupertinoButton.filled(
+            onPressed: () {
+              // showEditDialog(context); // Hiển thị dialog
+            },
+            child: Text('Edit Notification'),
           ),
         ),
       ),
     );
   }
 
-  // Hàm cập nhật thông báo trong Firestore
+  // Hiển thị dialog để chỉnh sửa thông báo
+  void showEditDialog(BuildContext context, String notificationId,
+      String initialTitle, String initialDescription) {
+    final TextEditingController _titleController = TextEditingController();
+    final TextEditingController _descriptionController =
+        TextEditingController();
+
+    // Thiết lập giá trị ban đầu
+    _titleController.text = initialTitle;
+    _descriptionController.text = initialDescription;
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.0),
+          ),
+          child: Container(
+            padding: const EdgeInsets.all(20.0),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20.0),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.5),
+                  spreadRadius: 2,
+                  blurRadius: 5,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    "Edit Notification",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: const Color.fromARGB(255, 254, 181, 122),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 10),
+                  Center(
+                    child: Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        IconButton(
+                          icon: Text('🔔', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '🔔';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('📢', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '📢';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('💡', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '💡';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('⭐', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '⭐';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('⚠️', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '⚠️';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('💸', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '💸';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('🎉', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '🎉';
+                          },
+                        ),
+                        IconButton(
+                          icon: Text('🔥', style: TextStyle(fontSize: 24)),
+                          onPressed: () {
+                            _titleController.text += '🔥';
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  CupertinoTextField(
+                    controller: _titleController,
+                    placeholder: "Title",
+                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                    decoration: BoxDecoration(
+                      color: CupertinoColors.white,
+                      border: Border.all(
+                          color: CupertinoColors.systemGrey4, width: 1.0),
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    placeholderStyle: TextStyle(
+                        color: CupertinoColors.systemGrey, fontSize: 16),
+                    style: TextStyle(color: CupertinoColors.black),
+                  ),
+                  SizedBox(height: 10),
+                  CupertinoTextField(
+                    controller: _descriptionController,
+                    placeholder: "Description",
+                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                    decoration: BoxDecoration(
+                      color: CupertinoColors.white,
+                      border: Border.all(
+                          color: CupertinoColors.systemGrey4, width: 1.0),
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    placeholderStyle: TextStyle(
+                        color: CupertinoColors.systemGrey, fontSize: 16),
+                    style: TextStyle(color: CupertinoColors.black),
+                    maxLines: 4,
+                  ),
+                  SizedBox(height: 20),
+                  ElevatedButton(
+                    onPressed: () {
+                      updateNotification(
+                        notificationId,
+                        _titleController.text,
+                        _descriptionController.text,
+                      );
+                      Navigator.of(context).pop(); // Đóng hộp thoại
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF80CBC4),
+                      padding: EdgeInsets.symmetric(vertical: 15),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Text(
+                      "Update",
+                      style: TextStyle(fontSize: 16, color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   void updateNotification(String id, String title, String description) async {
     await FirebaseFirestore.instance
         .collection('notifications')

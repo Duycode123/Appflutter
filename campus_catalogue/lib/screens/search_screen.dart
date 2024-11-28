@@ -123,7 +123,7 @@ class _SearchInputState extends State<SearchInput> {
   }
 }
 
-class ShopCard extends StatelessWidget {
+class ShopCard extends StatefulWidget {
   final String name;
   final String rating;
   final String location;
@@ -144,6 +144,31 @@ class ShopCard extends StatelessWidget {
   });
 
   @override
+  State<ShopCard> createState() => _ShopCardState();
+}
+
+class _ShopCardState extends State<ShopCard> {
+  Future<double> getRating(String shopName) async {
+    double totalRating = 0;
+    int index = 0;
+    QuerySnapshot snap = await FirebaseFirestore.instance
+        .collection('orders')
+        .where('shop_name', isEqualTo: shopName)
+        .get();
+    if (snap.docs.isNotEmpty) {
+      for (var doc in snap.docs) {
+        var ratingData = doc['rating'];
+        double rating = (ratingData is num) ? ratingData.toDouble() : 0;
+        if (rating > 0) {
+          totalRating += rating;
+          index++;
+        }
+      }
+    }
+    return index > 0 ? totalRating / index : 0;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
@@ -151,13 +176,13 @@ class ShopCard extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) => ShopPage(
-              name: name,
+              name: widget.name,
               rating: "0",
-              location: location,
-              menu: menu,
-              ownerName: ownerName,
-              upiID: upiID,
-              buyer: buyer,
+              location: widget.location,
+              menu: widget.menu,
+              ownerName: widget.ownerName,
+              upiID: widget.upiID,
+              buyer: widget.buyer,
             ),
           ),
         );
@@ -178,36 +203,82 @@ class ShopCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name,
+                      widget.name,
                       style: AppTypography.textMd
                           .copyWith(fontSize: 20, fontWeight: FontWeight.w700),
                     ),
                     Row(
                       children: [
                         const Icon(Icons.pin_drop, size: 18),
-                        Text(location,
+                        Text(widget.location,
                             style: AppTypography.textSm.copyWith(
                                 fontSize: 12, fontWeight: FontWeight.w400)),
                       ],
                     ),
-                    Container(
-                      width: 40,
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5),
-                        color: const Color(0xFFFFFEF6),
-                      ),
-                      child: Row(
-                        children: [
-                          Text(
-                            rating,
+                    FutureBuilder<double>(
+                      future: getRating(widget.name),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return Text(
+                            "Loading...",
                             style: AppTypography.textSm.copyWith(
-                                fontSize: 15, fontWeight: FontWeight.w700),
-                          ),
-                          const Icon(Icons.star, size: 15)
-                        ],
-                      ),
-                    )
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          );
+                        } else if (snapshot.hasError) {
+                          return Text(
+                            "Error",
+                            style: AppTypography.textSm.copyWith(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          );
+                        } else {
+                          double rating = snapshot.data ?? 0;
+                          int fullStars = rating.floor();
+                          bool hasHalfStar = (rating - fullStars) >= 0.5;
+
+                          return Row(
+                            children: [
+                              // Display full stars
+                              for (int i = 0; i < fullStars; i++)
+                                const Icon(
+                                  Icons.star,
+                                  size: 12,
+                                  color: Colors.yellow,
+                                ),
+                              // Display half star if needed
+                              if (hasHalfStar)
+                                const Icon(
+                                  Icons.star_half,
+                                  size: 12,
+                                  color: Colors.yellow,
+                                ),
+                              // Display empty stars
+                              for (int i = 0;
+                                  i < (5 - fullStars - (hasHalfStar ? 1 : 0));
+                                  i++)
+                                const Icon(
+                                  Icons.star_border,
+                                  size: 12,
+                                  color: Colors.grey,
+                                ),
+                              const SizedBox(width: 4),
+                              Text(
+                                rating.toStringAsFixed(1),
+                                style: AppTypography.textSm.copyWith(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFFFFA500),
+                                ),
+                              ),
+                            ],
+                          );
+                        }
+                      },
+                    ),
                   ],
                 ),
                 ClipRRect(
