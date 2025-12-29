@@ -562,7 +562,7 @@ class _HistoryPageState extends State<HistoryPage> {
             data['img'] ?? 'Unknown',
             data['rating'] ?? 0.0,
             data['review'] ?? '',
-            data['pay'],
+            data['pay'] ?? false,
           ];
         }).toList();
 
